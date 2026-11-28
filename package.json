@@ -1,0 +1,30 @@
+{
+  "name": "the-birth-of-a-planet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cinematic, frame-deterministic 3D science documentary built with Remotion and React Three Fiber.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts BirthOfPlanet out/preview.png --frame=300",
+    "render": "node scripts/render-final.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.120.4",
+    "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.16.3",
+    "@remotion/three": "^4.0.528",
+    "@remotion/cli": "^4.0.528",
+    "postprocessing": "^6.36.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.528",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,2 @@
+export const atmosphereVertex = /* glsl */ `varying vec3 vNormal; varying vec3 vView; void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vNormal=normalize(normalMatrix*normal);vView=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
+export const atmosphereFragment = /* glsl */ `uniform vec3 uColor; uniform float uOpacity; varying vec3 vNormal; varying vec3 vView; void main(){float rim=pow(1.-max(dot(normalize(vNormal),normalize(vView)),0.),2.7);gl_FragColor=vec4(uColor,rim*uOpacity);}`;
