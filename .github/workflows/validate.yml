@@ -1,0 +1,55 @@
+name: Validate TheBird Project
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-thebird-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Full Project Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check project structure
+        run: |
+          test -f package.json
+          test -f src/index.ts
+          test -f tsconfig.json
+          test -d src/scenes
+          test -d src/components
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: TypeScript validation
+        run: npm run typecheck
+
+      - name: Remotion composition validation
+        run: npx remotion compositions src/index.ts
+
+      - name: Asset preflight
+        run: npm run preflight
+
+      - name: Validation summary
+        if: success()
+        run: echo "TheBird validation completed successfully."
+        
